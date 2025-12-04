@@ -1,0 +1,77 @@
+# Unity-generated folders
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+MemoryCaptures/
+UserSettings/
+
+# Asset store tools
+Assets/AssetStoreTools*
+
+# Crash/backup files
+*.stacktrace
+*.log
+*.bak
+*.tmp
+*.temp
+
+# Visual Studio / Rider
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.vs/
+.vscode/
+.idea/
+
+# Packed or cache data
+*.unitypackage
+*.apk
+*.aab
+*.app
+*.app.dSYM
+*.ipa
+*.xcuserstate
+DerivedDataCache/
+
+# TextMesh Pro
+Assets/TextMesh*/Plugins/*/Editor/
+
+# Build artifacts
+*.exe
+*.dll
+*.manifest
+*.ilk
+*.idb
+*.map
+*.mdb
+*.exp
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+*.xcodeproj/
+*.xcworkspace/
+
+# Misc
+.DS_Store
+Thumbs.db
+
+# Rider plugin caches
+.idea/*
+*.sln.iml
