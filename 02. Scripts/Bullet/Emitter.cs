@@ -9,19 +9,19 @@ public class Emitter : MonoBehaviour
     [Header("풀 참조")]
     public BulletPool bulletPool;
 
-    [Header("탄 프리팹")]
-    public GameObject bulletPrefab;   // Bullet 컴포넌트 포함된 프리팹
-
-
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Heart").transform;
+        if (!player)
+            player = GameObject.FindGameObjectWithTag("Heart")?.transform;
     }
-    public void Fire(BulletPatternAsset pattern,
-                     BulletStatsAsset stats,
-                     BulletMoveProfile moveProfile)
+
+    public void Fire(
+        BulletPatternAsset pattern,
+        BulletStatsAsset stats,
+        BulletMoveAsset moveAsset,
+        Transform targetForMove = null)   // Homing/Orbit용
     {
-        if (!pattern || !stats || !moveProfile || !bulletPrefab)
+        if (!pattern || !stats || bulletPool == null)
             return;
 
         Vector2 origin = firePoint ? (Vector2)firePoint.position
@@ -35,8 +35,8 @@ public class Emitter : MonoBehaviour
             bullet.Position = origin;
             bullet.transform.rotation = Quaternion.identity;
 
-            bullet.Init(stats, moveProfile, dir,
-                        moveProfile.moveType == BulletMoveType.Homing ? player : null);
+            // targetForMove는 Homing/Orbit 등에서 중심/타겟으로 씀
+            bullet.Init(stats, moveAsset, dir, targetForMove);
         }
     }
 }
