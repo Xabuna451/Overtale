@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d5fbf39074a26441be1506b3ca7edf7, type: 3}
+  m_Name: SansDialogPhase1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDialogueAsset
+  lines:
+  - "\uC815\uB9D0 \uC544\uB984\uB2E4\uC6B4 \uB0A0\uC774\uC57C."
+  - "\uC0C8\uB4E4\uC740 \uC9C0\uC800\uADC0\uACE0, \uAF43\uB4E4\uC740 \uD53C\uC5B4\uB098\uACE0..."
+  - "\uC774\uB7F0 \uB0A0\uC5D4, \uB108 \uAC19\uC740 \uAF2C\uB9C8\uB4E4\uC740..."
+  - "\uC9C0\uC625\uC5D0\uC11C \uBD88\uD0C0\uACE0 \uC788\uC5B4\uC57C \uD558\uB294\uB370."
