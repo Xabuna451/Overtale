@@ -1,21 +1,24 @@
 using UnityEngine;
 
 /// <summary>
-/// EnemyStatus의 페이즈 번호에 따라 StagePattern 교체.
+/// EnemyStatus의 페이즈 번호에 따라
+/// StageRunnerMulti가 사용할 StagePatternMultiAsset을 교체.
 /// </summary>
 public class EnemyPatternController : MonoBehaviour
 {
+    [Header("필수 참조")]
     public EnemyStatus enemyStatus;
-    public StageRunner stageRunner;
+    public StageRunnerMulti stageRunnerMulti;
 
-    [Header("페이즈별 패턴")]
-    public StagePatternAsset phase1Pattern;
-    public StagePatternAsset phase2Pattern;
-    public StagePatternAsset phase3Pattern;
+    [Header("페이즈별 패턴 (Multi Channel)")]
+    public StagePatternMultiAsset phase1Pattern;
+    public StagePatternMultiAsset phase2Pattern;
+    public StagePatternMultiAsset phase3Pattern;
 
     void Awake()
     {
         if (!enemyStatus) enemyStatus = GetComponent<EnemyStatus>();
+        if (!stageRunnerMulti) stageRunnerMulti = FindFirstObjectByType<StageRunnerMulti>();
     }
 
     void OnEnable()
@@ -38,42 +41,50 @@ public class EnemyPatternController : MonoBehaviour
 
     void Start()
     {
-        // 시작 페이즈 패턴
-        TurnManager.Instance.stageRunner = enemyStatus.GetComponent<StageRunner>();
-        ApplyPhasePattern(enemyStatus.currentPhase);
+        // 시작 페이즈에 맞는 패턴 한 번 적용
+        if (enemyStatus != null)
+            ApplyPhasePattern(enemyStatus.currentPhase);
     }
 
     void OnPhaseChanged(int newPhase)
     {
-        Debug.Log($"[BossPatternController] 패턴 교체: Phase {newPhase}");
+        Debug.Log($"[EnemyPatternController] 패턴 교체: Phase {newPhase}");
+
+        // 현재 탄막 중지
+        if (stageRunnerMulti != null)
+            stageRunnerMulti.StopStage();
+
+        // 페이즈에 맞는 패턴 교체
         ApplyPhasePattern(newPhase);
     }
 
     void ApplyPhasePattern(int phase)
     {
-        if (!stageRunner) return;
+        if (!stageRunnerMulti) return;
 
         switch (phase)
         {
             case 1:
-                stageRunner.stagePattern = phase1Pattern;
+                stageRunnerMulti.stagePattern = phase1Pattern;
                 break;
             case 2:
-                stageRunner.stagePattern = phase2Pattern;
+                stageRunnerMulti.stagePattern = phase2Pattern;
                 break;
             case 3:
-                stageRunner.stagePattern = phase3Pattern;
+                stageRunnerMulti.stagePattern = phase3Pattern;
+                break;
+            default:
+                Debug.LogWarning($"[EnemyPatternController] 지원하지 않는 페이즈: {phase}");
                 break;
         }
     }
 
     void OnEnemyDead()
     {
-        // 죽으면 탄막 멈추고 싶으면 여기서 처리
-        if (stageRunner != null)
+        if (stageRunnerMulti != null)
         {
-            // 코루틴 중단 + running false 같은 거 필요하면 StageRunner에 Stop 추가해서 호출
-            Debug.Log("[BossPatternController] 보스 사망, 패턴 정지");
+            Debug.Log("[EnemyPatternController] 보스 사망, 패턴 정지");
+            stageRunnerMulti.StopStage();
         }
     }
 }

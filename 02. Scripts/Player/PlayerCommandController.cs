@@ -10,7 +10,8 @@ public enum PlayerCommand
 
 public class PlayerCommandController : MonoBehaviour
 {
-    public BattleManager battleManager;   // 나중에 실제 액션을 넘겨줄 곳
+    [Header("참조")]
+    [SerializeField] private BattleContext battleContext;
 
     public AttackTimingController attackTiming;
     public KeyCode cancelKey = KeyCode.X;
@@ -25,34 +26,34 @@ public class PlayerCommandController : MonoBehaviour
 
     void Start()
     {
-        if (!battleManager) battleManager = FindObjectOfType<BattleManager>();
+        if (!battleContext) battleContext = FindFirstObjectByType<BattleContext>();
         // 시작 시 한 번 초기 하이라이트
         UpdateHighlight();
     }
 
     void OnEnable()
     {
-        if (TurnManager.Instance != null)
-            TurnManager.Instance.OnTurnChanged += HandleTurnChanged;
+        if (battleContext != null)
+            battleContext.Turn.OnTurnChanged += HandleTurnChanged;
     }
 
     void OnDisable()
     {
-        if (TurnManager.Instance != null)
-            TurnManager.Instance.OnTurnChanged -= HandleTurnChanged;
+        if (battleContext != null)
+            battleContext.Turn.OnTurnChanged -= HandleTurnChanged;
     }
 
 
     void TrySubscribe()
     {
         if (subscribed) return;
-        if (TurnManager.Instance == null) return;
+        if (battleContext.Turn == null) return;
 
-        TurnManager.Instance.OnTurnChanged += HandleTurnChanged;
+        battleContext.Turn.OnTurnChanged += HandleTurnChanged;
         subscribed = true;
 
         // 현재 상태에 맞게 한 번 초기화
-        HandleTurnChanged(TurnManager.TurnState.Start, TurnManager.Instance.currentState);
+        HandleTurnChanged(TurnManager.TurnState.Start, battleContext.Turn.currentState);
     }
 
     void HandleTurnChanged(TurnManager.TurnState prev, TurnManager.TurnState next)
@@ -92,7 +93,7 @@ public class PlayerCommandController : MonoBehaviour
             attackTiming.IsRunning)
             return;
 
-        var input = BattleInputManager.Instance;
+        var input = battleContext.Input;
 
         // 좌/우 화살표로 커맨드 변경
         // 추후 인풋매니저로 뺄 에정
@@ -152,16 +153,16 @@ public class PlayerCommandController : MonoBehaviour
         // Attack은 타이밍 모드로 넘긴다
         if (currentCommand == PlayerCommand.Attack)
         {
-            battleManager.HandleAttackCommand();
+            battleContext.Battle.HandleAttackCommand();
             return;
         }
 
         // Attack 이외 커맨드는 기존처럼 바로 실행
-        if (battleManager != null)
+        if (battleContext.Battle != null)
         {
-            battleManager.ExecutePlayerCommand(currentCommand);
+            battleContext.Battle.ExecutePlayerCommand(currentCommand);
         }
 
-        TurnManager.Instance?.EndPlayerTurn();
+        battleContext.Turn?.EndPlayerTurn();
     }
 }

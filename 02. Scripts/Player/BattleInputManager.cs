@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class BattleInputManager : MonoBehaviour
 {
-    public static BattleInputManager Instance { get; private set; }
 
     [Header("현재 입력 (읽기 전용)")]
     public Vector2 Move { get; private set; }
@@ -12,12 +11,6 @@ public class BattleInputManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
     }
 
     void Update()

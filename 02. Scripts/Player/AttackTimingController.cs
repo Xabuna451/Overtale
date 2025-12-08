@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class AttackTimingController : MonoBehaviour
 {
+    [Header("참조")]
+    [SerializeField] private BattleContext battleContext;
     [Header("UI")]
     public Transform marker;
     public Transform leftPoint;
@@ -20,6 +22,35 @@ public class AttackTimingController : MonoBehaviour
     int dir;
 
     System.Action<float> onFinished;    // 배수 결과 콜백
+
+    void Awake()
+    {
+        if (!battleContext) battleContext = FindFirstObjectByType<BattleContext>();
+    }
+
+
+
+    void Update()
+    {
+        if (!IsRunning) return;
+
+        var input = battleContext.Input;
+
+        // 마커 왕복 이동
+        float speed = 2f / cycleTime;
+        t += speed * Time.deltaTime * dir;
+
+        if (t >= 1f) { t = 1f; dir = -1; }
+        if (t <= 0f) { t = 0f; dir = 1; }
+
+        UpdateMarker();
+
+        // Z 누르면 종료
+        if (input.confirm)
+        {
+            FinishAttack();
+        }
+    }
 
     public void BeginAttack(System.Action<float> callback)
     {
@@ -42,29 +73,6 @@ public class AttackTimingController : MonoBehaviour
 
         UpdateMarker();
     }
-
-    void Update()
-    {
-        if (!IsRunning) return;
-
-        var input = BattleInputManager.Instance;
-
-        // 마커 왕복 이동
-        float speed = 2f / cycleTime;
-        t += speed * Time.deltaTime * dir;
-
-        if (t >= 1f) { t = 1f; dir = -1; }
-        if (t <= 0f) { t = 0f; dir = 1; }
-
-        UpdateMarker();
-
-        // Z 누르면 종료
-        if (input.confirm)
-        {
-            FinishAttack();
-        }
-    }
-
     void UpdateMarker()
     {
         marker.position = Vector3.Lerp(leftPoint.position, rightPoint.position, t);

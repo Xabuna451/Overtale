@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class TickLerp : MonoBehaviour
 {
+    Heart heart;
     Image image;
     Slider slider;
     float timer;
@@ -14,6 +15,7 @@ public class TickLerp : MonoBehaviour
         image = GetComponent<Image>();
         slider = GetComponentInParent<Slider>();
         timer = 0;
+        if (!heart) heart = FindFirstObjectByType<Heart>();
     }
 
     void Update()
@@ -24,7 +26,7 @@ public class TickLerp : MonoBehaviour
 
         if (image.fillAmount == slider.value) return;
 
-        image.fillAmount = Mathf.Lerp(image.fillAmount, slider.value/20f, 0.1f);
+        image.fillAmount = Mathf.Lerp(image.fillAmount, slider.value / heart.maxHp, 0.1f);
         timer = 0;
     }
 }

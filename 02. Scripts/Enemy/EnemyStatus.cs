@@ -32,6 +32,15 @@ public class EnemyStatus : MonoBehaviour
         sans = GetComponent<SansAnim>();
     }
 
+    void Start()
+    {
+        // 역참조
+        EnemyDialogueController dialogueController = FindFirstObjectByType<EnemyDialogueController>();
+
+        if (dialogueController != null)
+            dialogueController.enemy = this;
+    }
+
     public void TakeDamage(int dmg)
     {
         if (currentHp <= 0) return;

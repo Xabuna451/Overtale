@@ -10,7 +10,6 @@ public class HpText : MonoBehaviour
 
     void Awake()
     {
-       // heart = GetComponent<Heart>();
         hp = GetComponent<Text>();
     }
 

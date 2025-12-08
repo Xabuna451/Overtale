@@ -16,6 +16,13 @@ public class SansAnim : MonoBehaviour
         anim ??= GetComponent<Animator>();
     }
 
+    private void Start()
+    {
+        Heart heart = FindFirstObjectByType<Heart>();
+        if (heart != null)
+            heart.sans = this;
+    }
+
     private void OnEnable()
     {
         OnEyeOn += EyeOn;

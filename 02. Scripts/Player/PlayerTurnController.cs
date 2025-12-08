@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerTurnController : MonoBehaviour
 {
+    [Header("참조")]
+    [SerializeField] private BattleContext battleContext;
     public Heart player;
 
     bool subscribed = false;
@@ -9,6 +11,7 @@ public class PlayerTurnController : MonoBehaviour
     void Awake()
     {
         if (!player) player = GetComponent<Heart>();
+        if (!battleContext) battleContext = FindFirstObjectByType<BattleContext>();
     }
 
     void OnEnable()
@@ -34,20 +37,20 @@ public class PlayerTurnController : MonoBehaviour
     void TrySubscribe()
     {
         if (subscribed) return;
-        if (TurnManager.Instance == null) return;
+        if (battleContext.Turn == null) return;
 
-        TurnManager.Instance.OnTurnChanged += HandleTurnChanged;
+        battleContext.Turn.OnTurnChanged += HandleTurnChanged;
         subscribed = true;
 
         // 현재 상태에 맞게 한 번 초기화
-        HandleTurnChanged(TurnManager.TurnState.Start, TurnManager.Instance.currentState);
+        HandleTurnChanged(TurnManager.TurnState.Start, battleContext.Turn.currentState);
     }
 
     void OnDisable()
     {
-        if (subscribed && TurnManager.Instance != null)
+        if (subscribed && battleContext.Turn != null)
         {
-            TurnManager.Instance.OnTurnChanged -= HandleTurnChanged;
+            battleContext.Turn.OnTurnChanged -= HandleTurnChanged;
         }
         subscribed = false;
     }
