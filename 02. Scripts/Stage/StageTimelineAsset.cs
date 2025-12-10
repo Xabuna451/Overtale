@@ -43,7 +43,7 @@ public struct ChannelWaveEntry
 ///   - 런타임 중 값 수정 금지 (WaveRunner가 상태를 관리).
 /// </summary>
 [CreateAssetMenu(menuName = "BulletHell/StagePattern(Multi Channel)")]
-public class StagePatternMultiAsset : ScriptableObject
+public class StageTimelineAsset : ScriptableObject
 {
     [Header("채널별 Wave 실행 타임라인")]
     public ChannelWaveEntry[] entries;

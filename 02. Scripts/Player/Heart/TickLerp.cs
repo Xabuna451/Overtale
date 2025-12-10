@@ -26,7 +26,7 @@ public class TickLerp : MonoBehaviour
 
         if (image.fillAmount == slider.value) return;
 
-        image.fillAmount = Mathf.Lerp(image.fillAmount, slider.value / heart.maxHp, 0.1f);
+        image.fillAmount = Mathf.Lerp(image.fillAmount, slider.value / heart.Health.maxHp, 0.1f);
         timer = 0;
     }
 }

@@ -14,7 +14,7 @@ public partial class BattleManager : MonoBehaviour
     public GameObject parentObject;
 
 
-    public Heart playerHeart;
+    public Heart heart;
     public EnemyStatus enemy;
     public AttackTimingController attackTiming;
 
@@ -43,15 +43,15 @@ public partial class BattleManager : MonoBehaviour
     void SetUpBattle()
     {
         // 플레이어 하트 찾기
-        playerHeart = FindFirstObjectByType<Heart>();
-        if (!playerHeart) { Debug.LogError("플레이어 하트 오브젝트 못 찾음"); return; }
+        heart = FindFirstObjectByType<Heart>();
+        if (!heart) { Debug.LogError("플레이어 하트 오브젝트 못 찾음"); return; }
 
         // 적 생성
         GameObject enemyGO = Instantiate(enemyPrefab, new Vector3(0, 2.7f, 0), Quaternion.identity, parentObject.transform);
         enemy = enemyGO.GetComponent<EnemyStatus>();
 
         // 전투 UI 초기화
-        playerHeart.hp = playerHeart.maxHp;
+        heart.Health.hp = heart.Health.maxHp;
 
         // 전투 상태 변경
         currentState = BattleState.Battling;
@@ -70,7 +70,7 @@ public partial class BattleManager : MonoBehaviour
 
     void CheckBattleEndCondition()
     {
-        if (playerHeart.hp <= 0)
+        if (heart.Health.hp <= 0)
         {
             currentState = BattleState.End;
             EndBattle(false);
@@ -170,13 +170,13 @@ public partial class BattleManager : MonoBehaviour
 
     public void ExecuteAttackWithMultiplier(float multiplier)
     {
-        if (!enemy || !playerHeart)
+        if (!enemy || !heart)
         {
             Debug.LogWarning("[BattleManager] EnemyStatus 또는 Heart 없음");
             return;
         }
 
-        int baseDmg = playerHeart.AtkDmg;
+        int baseDmg = heart.Attack.CurrentAttack;
         int dmg = Mathf.RoundToInt(baseDmg * multiplier);
         if (dmg < 1) dmg = 1;   // 최소 1
 
@@ -210,10 +210,17 @@ public partial class BattleManager : MonoBehaviour
         Bullet[] bullets = FindObjectsByType<Bullet>(FindObjectsSortMode.None);
         foreach (var b in bullets)
         {
+            Debug.Log("지워짐");
             b.Despawn();
         }
 
         battleContext.Turn?.SetLose();
+
+        if (battleContext.Turn.currentState == TurnManager.TurnState.Lose)
+        {
+            SoundManager.Instance.PlaySFX(5);
+            battleContext.Turn.stageController.StopStage();
+        }
     }
 
 }

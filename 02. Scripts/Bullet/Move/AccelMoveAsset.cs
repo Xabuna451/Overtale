@@ -34,6 +34,9 @@ public class AccelMoveAsset : BulletMoveAsset
     {
         bullet.CurrentSpeed += accel * dt;
         bullet.Position += bullet.Direction.normalized * bullet.CurrentSpeed * dt;
+
+        if (rotateBullet)
+            bullet.transform.Rotate(Vector3.forward, rotateSpeed * Time.deltaTime);
     }
 
     public override string GetSummary()

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Bullet/Pattern/Ring")]
-public class RingPatternAsset : BulletPatternAsset
+public class RingPatternAsset : ShotPatternAsset
 {
     [Header("한 번에 몇 발?")]
     public int count = 12;
@@ -10,7 +10,7 @@ public class RingPatternAsset : BulletPatternAsset
     [Header("각도 설정")]
     public float baseAngleDeg = 0f;   // 시작 오프셋
 
-    public override List<Vector2> GetDirections(Vector2 origin, Transform player)
+    public override List<Vector2> GetDirections(BulletSpawnContext ctx)
     {
         var result = new List<Vector2>();
         if (count <= 0) return result;

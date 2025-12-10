@@ -3,18 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HpText : MonoBehaviour
+public class PlayerHPSlider : MonoBehaviour
 {
     [SerializeField] private Heart heart;
-    [SerializeField] private Text hp;
+    Slider slider;
 
     void Awake()
     {
-        hp = GetComponent<Text>();
+        slider = GetComponent<Slider>();
+        slider.maxValue = heart.Health.maxHp;
     }
 
     void Update()
     {
-        hp.text = $"{heart.hp}/20";
+        slider.value = heart.Health.hp;
     }
+
 }

@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.Serialization;
 
 /// <summary>
@@ -31,15 +33,9 @@ public class WaveAsset : ScriptableObject
     [Header("시간/횟수")]
     public float duration = 5f;
     public float fireInterval = 0.2f;
-    public int maxFireCount = -1;
 
-    [Header("패턴/탄 정보")]
-    public BulletPatternAsset pattern;
-    public BulletStatsAsset bulletStats;
+    [Header("탄막 세트")]
+    public List<BulletSet> bulletSets = new List<BulletSet>();
 
-    [FormerlySerializedAs("moveProfile")]
-    public BulletMoveAsset moveAsset;
-
-    [Header("기타")]
     public bool loop = false;
 }

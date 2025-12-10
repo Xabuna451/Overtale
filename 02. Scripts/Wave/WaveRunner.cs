@@ -1,4 +1,7 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// 역할(Role):
@@ -25,10 +28,12 @@ using UnityEngine;
 public class WaveRunner : MonoBehaviour
 {
     [Header("필수 참조")]
-    public Emitter emitter;
+    public BulletEmitter emitter;
 
     [Header("보기 용")]
     public WaveAsset wave;
+
+    List<int> groupFireCounts;
 
     float elapsed;
     float fireTimer;
@@ -39,17 +44,19 @@ public class WaveRunner : MonoBehaviour
 
     void Awake()
     {
-        emitter = GetComponentInChildren<Emitter>();
+        emitter = GetComponentInChildren<BulletEmitter>();
     }
     public void Begin(WaveAsset waveAsset)
     {
         wave = waveAsset;
 
         elapsed = 0f;
-        fireCount = 0;
+        fireTimer = -wave.fireInterval;
         running = true;
 
-        fireTimer = -wave.fireInterval;
+        groupFireCounts = new List<int>(wave.bulletSets.Count);
+        for (int i = 0; i < wave.bulletSets.Count; i++)
+            groupFireCounts.Add(0);
     }
 
     public void Stop()
@@ -71,10 +78,16 @@ public class WaveRunner : MonoBehaviour
         {
             fireTimer -= wave.fireInterval;
 
-            if (wave.maxFireCount < 0 || fireCount < wave.maxFireCount)
+            for (int i = 0; i < wave.bulletSets.Count; i++)
             {
-                emitter.Fire(wave.pattern, wave.bulletStats, wave.moveAsset);
-                fireCount++;
+                var sg = wave.bulletSets[i];
+                int count = groupFireCounts[i];
+
+                if (sg.maxFireCount < 0 || count < sg.maxFireCount)
+                {
+                    emitter.Fire(sg.pattern, sg.stats, sg.move);
+                    groupFireCounts[i]++;
+                }
             }
         }
 

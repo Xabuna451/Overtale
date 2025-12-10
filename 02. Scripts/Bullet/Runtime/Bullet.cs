@@ -27,7 +27,7 @@ public class Bullet : MonoBehaviour
     public BulletMoveAsset moveAsset;
 
     [Header("유도용 타겟(옵션)")]
-    public Transform homingTarget;
+    public Transform target;
 
     // 상태값들 (런타임)
     public Vector2 Position
@@ -54,18 +54,18 @@ public class Bullet : MonoBehaviour
     }
 
     public void Init(BulletStatsAsset stats,
-                     BulletMoveAsset moveAsset,
+                     BulletMoveAsset move,
                      Vector2 dir,
-                     Transform homingTarget = null)
+                     Transform targetForMove = null)
     {
         this.stats = stats;
-        this.moveAsset = moveAsset;
+        this.moveAsset = move;
         this.Direction = dir.normalized;
-        this.homingTarget = homingTarget;
+        this.target = targetForMove;
 
-        StartPos = Position;
-        SpawnTime = Time.time;
-        lifeTimer = 0f;
+        this.CurrentSpeed = stats ? stats.speed : 0f;
+        this.StartPos = Position;
+        this.lifeTimer = 0f;
 
         moveAsset?.OnSpawn(this);
     }

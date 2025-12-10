@@ -29,13 +29,13 @@ using UnityEngine;
 ///   - WaveAsset/StagePatternMultiAsset 등 SO는 수정하지 않는다.
 ///   - TurnManager를 직접 건드리지 않고, IsFinished로 상태만 노출.
 /// </summary>
-public class StageRunnerMulti : MonoBehaviour
+public class StageTimelineRunner : MonoBehaviour
 {
     [Header("여러 채널용 WaveRunner들 (index = channelIndex)")]
     public WaveRunner[] channels;
 
     [Header("실행할 Stage 패턴(Multi Channel)")]
-    public StagePatternMultiAsset stagePattern;
+    public StageTimelineAsset stagePattern;
 
     bool running;
     float elapsed;

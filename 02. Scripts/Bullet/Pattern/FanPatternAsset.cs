@@ -2,27 +2,33 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Bullet/Pattern/Fan")]
-public class FanPatternAsset : BulletPatternAsset
+public class FanPatternAsset : ShotPatternAsset
 {
     [Header("한 번에 몇 발?")]
     public int count = 1;
 
     [Header("각도 설정")]
-    public float baseAngleDeg = 0f;   // 기준 각도 오프셋
-    public float angleStepDeg = 10f;  // 탄 사이 각도
+    public float baseAngleDeg = 0f;
+    public float angleStepDeg = 10f;
 
     [Header("에이밍")]
     public bool aimAtPlayer = true;
 
-    public override List<Vector2> GetDirections(Vector2 origin, Transform player)
+    public override List<Vector2> GetDirections(BulletSpawnContext ctx)
     {
         var result = new List<Vector2>();
         if (count <= 0) return result;
 
+        Vector2 origin = ctx.origin;
+
+        // 여기서 “어디를 조준할지” 결정
+        Transform target =
+            aimAtPlayer ? ctx.player : ctx.auxTarget;
+
         // 기준 방향
         Vector2 baseDir;
-        if (aimAtPlayer && player != null)
-            baseDir = ((Vector2)player.position - origin).normalized;
+        if (target != null)
+            baseDir = ((Vector2)target.position - origin).normalized;
         else
             baseDir = Vector2.right;
 

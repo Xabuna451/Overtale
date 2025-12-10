@@ -32,13 +32,16 @@ public class HomingMoveAsset : BulletMoveAsset
 
     public override void Tick(Bullet bullet, float dt)
     {
-        if (!bullet.homingTarget)
+        if (rotateBullet)
+            bullet.transform.Rotate(Vector3.forward, rotateSpeed * Time.deltaTime);
+
+        if (!bullet.target)
         {
             bullet.Position += bullet.Direction.normalized * bullet.CurrentSpeed * dt;
             return;
         }
 
-        Vector2 toTarget = ((Vector2)bullet.homingTarget.position - bullet.Position).normalized;
+        Vector2 toTarget = ((Vector2)bullet.target.position - bullet.Position).normalized;
         float currentAngle = Mathf.Atan2(bullet.Direction.y, bullet.Direction.x) * Mathf.Rad2Deg;
         float targetAngle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
 

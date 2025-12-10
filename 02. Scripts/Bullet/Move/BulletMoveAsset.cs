@@ -28,17 +28,46 @@ using UnityEngine;
 //[CreateAssetMenu(fileName = "BulletMoveAsset", menuName = "Scriptable Objects/BulletMoveAsset")]
 public abstract class BulletMoveAsset : ScriptableObject
 {
-    // 스폰될 때 한 번 호출해서 초기화할 때 쓰고
     public virtual void OnSpawn(Bullet bullet) { }
-
-    // 매 프레임(또는 FixedUpdate)마다 호출
     public abstract void Tick(Bullet bullet, float deltaTime);
 
-    // 인스펙터 요약용 간단한 설명
-
     public virtual string GetSummary() => string.Empty;
-    // public virtual string GetSummary()
-    // {
-    //     return string.Empty;
-    // }
+
+    [Header("총알 회전 옵션")]
+    public bool rotateBullet = false;
+    public float rotateSpeed = 180f; // 초당 회전 각도
+
+    [Header("호밍(유도) 옵션")]
+    public bool homing = false;             // 유도 켤지 여부
+    public float homingTurnRateDeg = 180f;  // 1초에 몇 도까지 회전 가능한지
+                                            // (값 높을수록 더 급하게 꺾임)
+
+    /// <summary>
+    /// homing=true 이고 bullet.target 이 있을 때,
+    /// bullet.Direction 을 target 방향으로 조금씩 회전시켜주는 보조 함수.
+    /// </summary>
+    protected void ApplyHoming(Bullet bullet, float deltaTime)
+    {
+        if (!homing) return;
+        if (bullet.target == null) return;
+
+        Vector2 currentDir = bullet.Direction.normalized;
+        if (currentDir.sqrMagnitude < 0.0001f) return;
+
+        Vector2 toTarget = ((Vector2)bullet.target.position - bullet.Position).normalized;
+        if (toTarget.sqrMagnitude < 0.0001f) return;
+
+        // 이번 프레임에 허용되는 최대 회전 각도(라디안)
+        float maxRadians = homingTurnRateDeg * Mathf.Deg2Rad * deltaTime;
+
+        // Vector3.RotateTowards 를 써서 방향을 서서히 타겟 쪽으로 회전
+        Vector3 newDir3 = Vector3.RotateTowards(
+            new Vector3(currentDir.x, currentDir.y, 0f),
+            new Vector3(toTarget.x, toTarget.y, 0f),
+            maxRadians,
+            0f);
+
+        bullet.Direction = new Vector2(newDir3.x, newDir3.y).normalized;
+    }
 }
+

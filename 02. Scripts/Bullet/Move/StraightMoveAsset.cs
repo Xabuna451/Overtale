@@ -33,6 +33,9 @@ public class StraightMoveAsset : BulletMoveAsset
 
     public override void Tick(Bullet bullet, float dt)
     {
+        if (rotateBullet)
+            bullet.transform.Rotate(Vector3.forward, rotateSpeed * Time.deltaTime);
+
         bullet.Position += bullet.Direction.normalized * bullet.CurrentSpeed * dt;
     }
 

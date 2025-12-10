@@ -33,20 +33,30 @@ public class SineMoveAsset : BulletMoveAsset
     public override void OnSpawn(Bullet bullet)
     {
         bullet.CurrentSpeed = bullet.stats ? bullet.stats.speed : baseSpeed;
+
+        // 시작 위치/시간 초기화
         bullet.StartPos = bullet.Position;
-        bullet.SpawnTime = Time.time;
+        bullet.lifeTimer = 0f;
     }
 
     public override void Tick(Bullet bullet, float dt)
     {
-        float t = Time.time - bullet.SpawnTime;
+        // 1) 필요하면 유도 먼저 적용해서 방향 수정
+        ApplyHoming(bullet, dt);
 
-        Vector2 forward = bullet.Direction.normalized;
+        // 2) 회전 옵션
+        if (rotateBullet)
+            bullet.transform.Rotate(Vector3.forward, rotateSpeed * dt);
+
+        // 3) 사인 이동
+        float t = bullet.lifeTimer;   // lifeTimer는 Bullet.Update에서 누적
+
+        Vector2 forward = bullet.Direction;
         Vector2 side = new Vector2(-forward.y, forward.x);
 
         Vector2 offset =
-                forward * (bullet.CurrentSpeed * t) +
-                side * (Mathf.Sin(t * frequency) * amplitude);
+            forward * (bullet.CurrentSpeed * t) +
+            side * (Mathf.Sin(t * frequency) * amplitude);
 
         bullet.Position = bullet.StartPos + offset;
     }
@@ -56,3 +66,4 @@ public class SineMoveAsset : BulletMoveAsset
         return $"사인 이동 (Speed: {baseSpeed}, Amp: {amplitude}, Freq: {frequency})";
     }
 }
+

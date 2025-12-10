@@ -2376,6 +2376,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2132459834}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1023379865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1023379866}
+  m_Layer: 0
+  m_Name: Pos_Center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1023379866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023379865}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 0.8}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1281182188}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1049650146
 GameObject:
   m_ObjectHideFlags: 0
@@ -2423,6 +2454,10 @@ GameObject:
   - component: {fileID: 1083830665}
   - component: {fileID: 1083830666}
   - component: {fileID: 1083830663}
+  - component: {fileID: 1083830672}
+  - component: {fileID: 1083830671}
+  - component: {fileID: 1083830670}
+  - component: {fileID: 1083830669}
   - component: {fileID: 1083830668}
   m_Layer: 0
   m_Name: Heart
@@ -2445,19 +2480,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   battleContext: {fileID: 0}
   sans: {fileID: 0}
-  bulletLayer:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  hitRadius: 0.45
-  hitCheckCenter: {fileID: 0}
-  invincibleDuration: 1.8
-  flashInterval: 0.1
-  hp: 20
-  maxHp: 20
-  speed: 5
-  isFocusMode: 0
-  AtkDmg: 1
-  canMove: 0
+  baseStats: {fileID: 11400000, guid: e2e8cd5b743335148a5ebddaaa842c98, type: 2}
+  heartMovement: {fileID: 1083830670}
+  heartHealth: {fileID: 1083830672}
+  heartHitDetector: {fileID: 1083830669}
+  heartCombat: {fileID: 1083830671}
 --- !u!4 &1083830664
 Transform:
   m_ObjectHideFlags: 0
@@ -2652,6 +2679,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTurnController
   battleContext: {fileID: 0}
   player: {fileID: 1083830663}
+--- !u!114 &1083830669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083830662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3975510bae809874b96daf93bbcc5359, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartHitDetector
+  bulletLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hitRadius: 0.25
+  hitCheckCenter: {fileID: 1083830664}
+--- !u!114 &1083830670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083830662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a85f7d9a5861044965739b06a24f2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartMovement
+  speed: 5
+  canMove: 0
+  isFocusMode: 0
+--- !u!114 &1083830671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083830662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c620ec6ac9ac54e46b8465f5249182b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartCombat
+  bonusAttack: 0
+--- !u!114 &1083830672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083830662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52e76f48e749f864fb047a26ecf411d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartHealth
+  hp: 20
+  maxHp: 20
+  invincibleDuration: 0.2
+  flashInterval: 0.1
 --- !u!1 &1101875902
 GameObject:
   m_ObjectHideFlags: 0
@@ -3530,6 +3618,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerButton
   highlightColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!1 &1281182187
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1281182188}
+  m_Layer: 0
+  m_Name: TargetPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1281182188
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281182187}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1023379866}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1332979919
 GameObject:
   m_ObjectHideFlags: 0
@@ -3717,7 +3837,7 @@ MonoBehaviour:
   battleContext: {fileID: 0}
   enemyPrefab: {fileID: 8794444588027584497, guid: e5c1d1427118d924b845d31b909c1ca9, type: 3}
   parentObject: {fileID: 742778228}
-  playerHeart: {fileID: 1083830663}
+  heart: {fileID: 0}
   enemy: {fileID: 0}
   attackTiming: {fileID: 2132459832}
   currentState: 0
@@ -4253,6 +4373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Emitter
   firePoint: {fileID: 0}
   player: {fileID: 0}
+  targetPosition: {fileID: 1023379866}
   bulletPool: {fileID: 1926247255}
 --- !u!1 &1821584492
 GameObject:
@@ -4300,6 +4421,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Emitter
   firePoint: {fileID: 0}
   player: {fileID: 0}
+  targetPosition: {fileID: 1023379866}
   bulletPool: {fileID: 1926247255}
 --- !u!1 &1848834431
 GameObject:
@@ -4347,6 +4469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Emitter
   firePoint: {fileID: 0}
   player: {fileID: 0}
+  targetPosition: {fileID: 1023379866}
   bulletPool: {fileID: 1926247255}
 --- !u!1 &1926247254
 GameObject:
@@ -4428,8 +4551,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.4, y: 2.39}
-  m_SizeDelta: {x: 400, y: 250}
+  m_AnchoredPosition: {x: 4, y: 2.39}
+  m_SizeDelta: {x: 500, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2059689408
 MonoBehaviour:
@@ -4919,6 +5042,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2135377980}
+  - component: {fileID: 2135377981}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -4946,6 +5070,18 @@ Transform:
   - {fileID: 2119729503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2135377981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135377979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 609089f12d2487944b44899c98748f9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletTrajectoryDebugger
 --- !u!1 &2140266452
 GameObject:
   m_ObjectHideFlags: 0
@@ -4990,4 +5126,5 @@ SceneRoots:
   - {fileID: 210416090}
   - {fileID: 742778229}
   - {fileID: 2140266453}
+  - {fileID: 1281182188}
   - {fileID: 2135377980}

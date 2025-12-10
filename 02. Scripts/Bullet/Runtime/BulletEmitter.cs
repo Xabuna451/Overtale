@@ -14,11 +14,12 @@ using UnityEngine;
 /// </summary>
 
 
-public class Emitter : MonoBehaviour
+public class BulletEmitter : MonoBehaviour
 {
     [Header("참조")]
     public Transform firePoint;
-    public Transform player;          // aimAtPlayer용
+    public Transform player;          // Heart
+    public Transform targetPosition;  // 빈 공간 저격용
 
     [Header("풀 참조")]
     public BulletPool bulletPool;
@@ -32,18 +33,30 @@ public class Emitter : MonoBehaviour
     }
 
     public void Fire(
-        BulletPatternAsset pattern,
+        ShotPatternAsset pattern,
         BulletStatsAsset stats,
         BulletMoveAsset moveAsset,
-        Transform targetForMove = null)   // Homing/Orbit용
+        Transform targetForMove = null)
     {
         if (!pattern || !stats || bulletPool == null)
             return;
 
-        Vector2 origin = firePoint ? (Vector2)firePoint.position
-                                   : (Vector2)transform.position;
+        Vector2 origin = firePoint
+            ? (Vector2)firePoint.position
+            : (Vector2)transform.position;
 
-        var dirs = pattern.GetDirections(origin, player);
+        if (moveAsset != null && moveAsset.homing && targetForMove == null)
+            targetForMove = player;
+
+        var ctx = new BulletSpawnContext
+        {
+            origin = origin,
+            player = player,
+            auxTarget = this.targetPosition,
+            moveTarget = targetForMove
+        };
+
+        var dirs = pattern.GetDirections(ctx);
 
         foreach (var dir in dirs)
         {
@@ -51,8 +64,9 @@ public class Emitter : MonoBehaviour
             bullet.Position = origin;
             bullet.transform.rotation = Quaternion.identity;
 
-            // targetForMove는 Homing/Orbit 등에서 중심/타겟으로 씀
-            bullet.Init(stats, moveAsset, dir, targetForMove);
+            // Homing/Orbit용 타겟 전달
+            bullet.Init(stats, moveAsset, dir, ctx.moveTarget);
         }
     }
 }
+

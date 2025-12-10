@@ -17,7 +17,7 @@ public class TurnManager : MonoBehaviour
     public System.Action<TurnState, TurnState> OnTurnChanged;
 
     [Header("보스 탄막 컨트롤")]
-    public StageRunnerMulti stageController;
+    public StageTimelineRunner stageController;
     [Header("적 대사 컨트롤러")]
     public EnemyDialogueController enemyDialogue;
 

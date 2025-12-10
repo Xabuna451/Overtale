@@ -44,7 +44,7 @@ public class BulletPool : MonoBehaviour
         bullet.lifeTimer = 0f;
         bullet.Direction = Vector2.zero;
         bullet.CurrentSpeed = 0f;
-        bullet.homingTarget = null;
+        bullet.target = null;
 
         return bullet;
     }
